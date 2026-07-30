@@ -1,0 +1,61 @@
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: portwarden
+    main: ./cmd/portwarden
+    binary: portwarden
+    env:
+      - CGO_ENABLED=0
+    goos: [linux]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+
+archives:
+  - id: portwarden
+    formats: [tar.gz]
+    files:
+      - README.md
+      - LICENSE
+
+nfpms:
+  - id: portwarden-nfpm
+    package_name: portwarden
+    homepage: https://github.com/sarbojitrana/portwarden
+    maintainer: sarbojitrana <sarbojitrana47c@gmail.com>
+    description: Watch listening ports and flag anything not in an approved baseline.
+    license: MIT
+    formats: [deb, rpm, apk]
+    section: net
+    bindir: /usr/bin
+    contents:
+      - src: ./README.md
+        dst: /usr/share/doc/portwarden/README.md
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+
+# Auto-updates the AUR package on every release once the AUR SSH key
+# (AUR_KEY) is configured as a repo secret and this pipe is uncommented.
+# aurs:
+#   - name: portwarden-bin
+#     homepage: https://github.com/sarbojitrana/portwarden
+#     description: Watch listening ports and flag anything not in an approved baseline.
+#     license: MIT
+#     maintainers:
+#       - sarbojitrana <sarbojitrana47c@gmail.com>
+#     private_key: "{{ .Env.AUR_KEY }}"
+#     git_url: "ssh://aur@aur.archlinux.org/portwarden-bin.git"
+#     provides: [portwarden]
+#     conflicts: [portwarden]

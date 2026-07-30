@@ -1,0 +1,9 @@
+/dist/
+/portwarden
+*.deb
+*.rpm
+*.apk
+*.pkg.tar.zst
+*.tar.gz
+packaging/src/
+packaging/pkg/

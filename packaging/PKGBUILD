@@ -1,0 +1,28 @@
+# Maintainer: sarbojitrana <sarbojitrana47c@gmail.com>
+pkgname=portwarden
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Watch listening ports and flag anything not in an approved baseline"
+arch=('x86_64')
+url="https://github.com/sarbojitrana/portwarden"
+license=('MIT')
+makedepends=('go')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgname-$pkgver"
+  export CGO_ENABLED=0
+  go build -trimpath -ldflags "-s -w" -o portwarden ./cmd/portwarden
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  go vet ./...
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 portwarden "$pkgdir/usr/bin/portwarden"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
