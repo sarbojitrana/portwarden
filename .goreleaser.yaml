@@ -35,6 +35,8 @@ nfpms:
     contents:
       - src: ./README.md
         dst: /usr/share/doc/portwarden/README.md
+      - src: ./packaging/portwarden.service
+        dst: /usr/lib/systemd/system/portwarden.service
 
 checksum:
   name_template: "checksums.txt"

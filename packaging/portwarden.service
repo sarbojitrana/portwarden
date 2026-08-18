@@ -1,0 +1,22 @@
+[Unit]
+Description=portwarden listening-port watcher
+Documentation=https://github.com/sarbojitrana/portwarden
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/portwarden watch --interval 30s --quiet
+Restart=on-failure
+RestartSec=10
+
+# Read-only view of the host; the tool only needs /proc and the baseline.
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

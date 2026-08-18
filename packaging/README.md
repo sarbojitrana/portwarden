@@ -16,14 +16,14 @@ go install github.com/goreleaser/nfpm/v2/cmd/nfpm@latest
 # build the binary nfpm will package
 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o dist/portwarden ./cmd/portwarden
 
-VERSION=0.1.0 nfpm package --config packaging/nfpm.yaml --packager deb --target ./portwarden_0.1.0_amd64.deb
+VERSION=0.2.0 nfpm package --config packaging/nfpm.yaml --packager deb --target ./portwarden_0.2.0_amd64.deb
 ```
 
 End users install it with `apt` once the `.deb` is hosted in a repo you
 control (e.g. a `reprepro`-managed repo on GitHub Pages) or installed directly:
 
 ```sh
-sudo apt install ./portwarden_0.1.0_amd64.deb
+sudo apt install ./portwarden_0.2.0_amd64.deb
 # or, once a repo is added:
 sudo apt install portwarden
 ```
@@ -31,7 +31,7 @@ sudo apt install portwarden
 ## Arch/pacman via PKGBUILD
 
 `packaging/PKGBUILD` builds from a tagged GitHub release tarball. Once a
-`v0.1.0` tag/release exists on GitHub:
+`v0.2.0` tag/release exists on GitHub:
 
 ```sh
 cd packaging
